@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>325</width>
+    <height>460</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Calculadora de ICMS</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow[theme=&quot;dark&quot;] QWidget { background-color: #0b1020; color: #e5e7eb; font-family: &quot;Segoe UI&quot;; font-size: 10pt; }
+QMainWindow[theme=&quot;dark&quot;] QFrame#Card { background-color: #111827; border: 1px solid #1f2937; border-radius: 12px; }
+QMainWindow[theme=&quot;dark&quot;] QLineEdit, QMainWindow[theme=&quot;dark&quot;] QDoubleSpinBox, QMainWindow[theme=&quot;dark&quot;] QTextEdit { background: #0f172a; border: 1px solid #374151; border-radius: 8px; padding: 6px; color: #e5e7eb; }
+QMainWindow[theme=&quot;dark&quot;] QLineEdit:focus, QMainWindow[theme=&quot;dark&quot;] QDoubleSpinBox:focus, QMainWindow[theme=&quot;dark&quot;] QTextEdit:focus { border: 1px solid #60a5fa; }
+QMainWindow[theme=&quot;dark&quot;] QPushButton { background-color: #3b82f6; color: white; border: none; border-radius: 8px; padding: 8px 18px; font-weight: 600; }
+QMainWindow[theme=&quot;dark&quot;] QPushButton:hover { background-color: #2563eb; }
+QMainWindow[theme=&quot;dark&quot;] QPushButton:pressed { background-color: #1d4ed8; }
+QMainWindow[theme=&quot;dark&quot;] QCheckBox { spacing: 8px; }
+QMainWindow[theme=&quot;dark&quot;] QCheckBox::indicator { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #374151; background: #0f172a; }
+QMainWindow[theme=&quot;dark&quot;] QCheckBox::indicator:checked { background: #3b82f6; border: 1px solid #60a5fa; }
+
+QMainWindow[theme=&quot;light&quot;] QWidget { background-color: #f9fafb; color: #111827; font-family: &quot;Segoe UI&quot;; font-size: 10pt; }
+QMainWindow[theme=&quot;light&quot;] QFrame#Card { background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; }
+QMainWindow[theme=&quot;light&quot;] QLineEdit, QMainWindow[theme=&quot;light&quot;] QDoubleSpinBox, QMainWindow[theme=&quot;light&quot;] QTextEdit { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; color: #111827; }
+QMainWindow[theme=&quot;light&quot;] QLineEdit:focus, QMainWindow[theme=&quot;light&quot;] QDoubleSpinBox:focus, QMainWindow[theme=&quot;light&quot;] QTextEdit:focus { border: 1px solid #3b82f6; }
+QMainWindow[theme=&quot;light&quot;] QPushButton { background-color: #3b82f6; color: white; border: none; border-radius: 8px; padding: 8px 18px; font-weight: 600; }
+QMainWindow[theme=&quot;light&quot;] QPushButton:hover { background-color: #2563eb; }
+QMainWindow[theme=&quot;light&quot;] QPushButton:pressed { background-color: #1d4ed8; }
+QMainWindow[theme=&quot;light&quot;] QCheckBox { spacing: 8px; }
+QMainWindow[theme=&quot;light&quot;] QCheckBox::indicator { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; }
+QMainWindow[theme=&quot;light&quot;] QCheckBox::indicator:checked { background: #3b82f6; border: 1px solid #60a5fa; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>16</number>
+    </property>
+    <property name="leftMargin">
+     <number>24</number>
+    </property>
+    <property name="topMargin">
+     <number>24</number>
+    </property>
+    <property name="rightMargin">
+     <number>24</number>
+    </property>
+    <property name="bottomMargin">
+     <number>24</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="layoutHeader">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="labelTitulo">
+        <property name="font">
+         <font>
+          <family>Segoe UI</family>
+          <pointsize>10</pointsize>
+         </font>
+        </property>
+        <property name="text">
+         <string>Calculadora de ICMS</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QToolButton" name="btnTema">
+        <property name="toolTip">
+         <string>Alternar tema claro/escuro</string>
+        </property>
+        <property name="text">
+         <string>Tema</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normaloff>file:/c:/Users/allan/Documents/GitHub/calculadora-de-icms-python/src/visual/icons/sun.svg</normaloff>
+          <normalon>file:/c:/Users/allan/Documents/GitHub/calculadora-de-icms-python/src/visual/icons/moon.svg</normalon>file:/c:/Users/allan/Documents/GitHub/calculadora-de-icms-python/src/visual/icons/sun.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoRaise">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QFrame" name="Card">
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <layout class="QVBoxLayout" name="vCard">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>20</number>
+       </property>
+       <property name="topMargin">
+        <number>20</number>
+       </property>
+       <property name="rightMargin">
+        <number>20</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <item>
+        <layout class="QGridLayout" name="gridForm">
+         <property name="horizontalSpacing">
+          <number>12</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>10</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelValor">
+           <property name="text">
+            <string>Valor do Produto:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QDoubleSpinBox" name="inputValor">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="keyboardTracking">
+            <bool>false</bool>
+           </property>
+           <property name="prefix">
+            <string>R$ </string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="maximum">
+            <double>999999999.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.010000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelAliquota">
+           <property name="text">
+            <string>Alíquota ICMS (%):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QDoubleSpinBox" name="inputAliquota">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="keyboardTracking">
+            <bool>false</bool>
+           </property>
+           <property name="suffix">
+            <string>%</string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="maximum">
+            <double>100.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.100000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelReducao">
+           <property name="text">
+            <string>Redução de Base (%):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QDoubleSpinBox" name="inputReducao">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="keyboardTracking">
+            <bool>false</bool>
+           </property>
+           <property name="suffix">
+            <string>%</string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="maximum">
+            <double>100.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.100000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelDesconto">
+           <property name="text">
+            <string>Desconto (%):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QDoubleSpinBox" name="inputDesconto">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="keyboardTracking">
+            <bool>false</bool>
+           </property>
+           <property name="suffix">
+            <string>%</string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="maximum">
+            <double>100.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.100000000000000</double>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="layoutOptions">
+         <property name="spacing">
+          <number>16</number>
+         </property>
+         <item>
+          <widget class="QCheckBox" name="cbSobrepor">
+           <property name="text">
+            <string>Sobrepor</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="cbArredondar">
+           <property name="text">
+            <string>Arredondar</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer2">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="txtResultado">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="placeholderText">
+          <string>Resultado do cálculo</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="layoutButtons">
+         <item>
+          <spacer name="horizontalSpacer3">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnCalcular">
+           <property name="text">
+            <string>Calcular</string>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>file:/c:/Users/allan/Documents/GitHub/calculadora-de-icms-python/src/visual/icons/calculator.svg</normaloff>file:/c:/Users/allan/Documents/GitHub/calculadora-de-icms-python/src/visual/icons/calculator.svg</iconset>
+           </property>
+           <property name="autoDefault">
+            <bool>true</bool>
+           </property>
+           <property name="default">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer4">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="labelFooter">
+      <property name="font">
+       <font>
+        <family>Segoe UI</family>
+        <pointsize>10</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>VRSOFTWARE-BAU   Desenvolvedor Allan Costa</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>325</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources>
+  <include location="icons.qrc"/>
+ </resources>
+ <connections/>
+</ui>

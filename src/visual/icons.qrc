@@ -1,0 +1,7 @@
+<RCC>
+ <qresource prefix="/icons">
+  <file>icons/sun.svg</file>
+  <file>icons/moon.svg</file>
+  <file>icons/calculator.svg</file>
+ </qresource>
+</RCC>
